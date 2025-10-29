@@ -19,21 +19,18 @@ contract HelperConfig is Script {
 
     uint8 constant DECIMALS = 8;
     int256 constant INITIAL_ANSWER = 3000e8;
+
     struct NetworkConfig {
         address priceFeed;
     }
 
     function getSapoliaConfig() public pure returns (NetworkConfig memory) {
-        NetworkConfig memory sapoliaEthConfiq = NetworkConfig({
-            priceFeed: 0x694AA1769357215DE4FAC081bf1f309aDC325306
-        });
+        NetworkConfig memory sapoliaEthConfiq = NetworkConfig({priceFeed: 0x694AA1769357215DE4FAC081bf1f309aDC325306});
         return sapoliaEthConfiq;
     }
 
     function getMainnetConfig() public pure returns (NetworkConfig memory) {
-        NetworkConfig memory mainnetEthConfiq = NetworkConfig({
-            priceFeed: 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419
-        });
+        NetworkConfig memory mainnetEthConfiq = NetworkConfig({priceFeed: 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419});
         return mainnetEthConfiq;
     }
 
@@ -43,15 +40,10 @@ contract HelperConfig is Script {
         }
 
         vm.startBroadcast();
-        MockV3Aggregator mockV3Aggregator = new MockV3Aggregator(
-            DECIMALS,
-            INITIAL_ANSWER
-        );
+        MockV3Aggregator mockV3Aggregator = new MockV3Aggregator(DECIMALS, INITIAL_ANSWER);
         vm.stopBroadcast();
 
-        NetworkConfig memory anvilEthConfiq = NetworkConfig({
-            priceFeed: address(mockV3Aggregator)
-        });
+        NetworkConfig memory anvilEthConfiq = NetworkConfig({priceFeed: address(mockV3Aggregator)});
         return anvilEthConfiq;
     }
 }

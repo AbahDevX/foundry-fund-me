@@ -77,10 +77,7 @@ contract FundMeTest is Test {
         uint256 fundMeEndingBalance = address(fundMe).balance;
 
         assertEq(fundMeEndingBalance, 0);
-        assertEq(
-            ownerEndingBalance,
-            ownerStartingBalance + fundMeStartingBalance
-        );
+        assertEq(ownerEndingBalance, ownerStartingBalance + fundMeStartingBalance);
     }
 
     function testWithdrawWithMultipleFunder() public funded {
@@ -105,10 +102,7 @@ contract FundMeTest is Test {
         uint256 fundMeEndingBalance = address(fundMe).balance;
 
         assertEq(fundMeEndingBalance, 0);
-        assertEq(
-            ownerEndingBalance,
-            ownerStartingBalance + fundMeStartingBalance
-        );
+        assertEq(ownerEndingBalance, ownerStartingBalance + fundMeStartingBalance);
     }
 
     function testWithdrawWithMultipleFunderCheaper() public funded {
@@ -133,9 +127,6 @@ contract FundMeTest is Test {
         uint256 fundMeEndingBalance = address(fundMe).balance;
 
         assertEq(fundMeEndingBalance, 0);
-        assertEq(
-            ownerEndingBalance,
-            ownerStartingBalance + fundMeStartingBalance
-        );
+        assertEq(ownerEndingBalance, ownerStartingBalance + fundMeStartingBalance);
     }
 }
